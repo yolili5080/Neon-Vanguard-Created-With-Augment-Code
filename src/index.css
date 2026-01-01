@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cyberpunk Neon Theme */
+    --background: 220 30% 3%;
+    --foreground: 180 100% 90%;
+
+    --card: 220 30% 6%;
+    --card-foreground: 180 100% 90%;
+
+    --popover: 220 30% 6%;
+    --popover-foreground: 180 100% 90%;
+
+    --primary: 180 100% 50%;
+    --primary-foreground: 220 30% 3%;
+
+    --secondary: 300 100% 50%;
+    --secondary-foreground: 220 30% 3%;
+
+    --muted: 220 20% 15%;
+    --muted-foreground: 180 30% 60%;
+
+    --accent: 300 100% 60%;
+    --accent-foreground: 220 30% 3%;
+
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 50% 20%;
+    --input: 220 30% 10%;
+    --ring: 180 100% 50%;
+
+    --radius: 0.25rem;
+
+    /* Custom Neon Colors */
+    --neon-cyan: 180 100% 50%;
+    --neon-magenta: 300 100% 55%;
+    --neon-green: 120 100% 50%;
+    --neon-red: 0 100% 55%;
+    --neon-orange: 30 100% 55%;
+    --neon-yellow: 55 100% 55%;
+
+    /* Gradients */
+    --gradient-neon: linear-gradient(135deg, hsl(180 100% 50%), hsl(300 100% 55%));
+    --gradient-dark: linear-gradient(180deg, hsl(220 30% 6%), hsl(220 30% 2%));
+    --gradient-glow: radial-gradient(ellipse at center, hsl(180 100% 50% / 0.2), transparent 70%);
+
+    /* Shadows */
+    --shadow-neon: 0 0 20px hsl(180 100% 50% / 0.5), 0 0 40px hsl(180 100% 50% / 0.3);
+    --shadow-magenta: 0 0 20px hsl(300 100% 55% / 0.5), 0 0 40px hsl(300 100% 55% / 0.3);
+
+    /* Fonts */
+    --font-display: 'Orbitron', monospace;
+    --font-body: 'Rajdhani', sans-serif;
+
+    --sidebar-background: 220 30% 5%;
+    --sidebar-foreground: 180 100% 90%;
+    --sidebar-primary: 180 100% 50%;
+    --sidebar-primary-foreground: 220 30% 3%;
+    --sidebar-accent: 300 100% 55%;
+    --sidebar-accent-foreground: 220 30% 3%;
+    --sidebar-border: 180 50% 20%;
+    --sidebar-ring: 180 100% 50%;
+  }
+
+  .dark {
+    --background: 220 30% 3%;
+    --foreground: 180 100% 90%;
+    --card: 220 30% 6%;
+    --card-foreground: 180 100% 90%;
+    --popover: 220 30% 6%;
+    --popover-foreground: 180 100% 90%;
+    --primary: 180 100% 50%;
+    --primary-foreground: 220 30% 3%;
+    --secondary: 300 100% 50%;
+    --secondary-foreground: 220 30% 3%;
+    --muted: 220 20% 15%;
+    --muted-foreground: 180 30% 60%;
+    --accent: 300 100% 60%;
+    --accent-foreground: 220 30% 3%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 180 50% 20%;
+    --input: 220 30% 10%;
+    --ring: 180 100% 50%;
+    --sidebar-background: 220 30% 5%;
+    --sidebar-foreground: 180 100% 90%;
+    --sidebar-primary: 180 100% 50%;
+    --sidebar-primary-foreground: 220 30% 3%;
+    --sidebar-accent: 300 100% 55%;
+    --sidebar-accent-foreground: 220 30% 3%;
+    --sidebar-border: 180 50% 20%;
+    --sidebar-ring: 180 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .neon-text {
+    text-shadow: var(--shadow-neon);
+  }
+
+  .neon-glow {
+    box-shadow: var(--shadow-neon);
+  }
+
+  .stat-box {
+    @apply bg-card/70 px-5 py-3 border border-primary/50 rounded;
+    transform: skewX(-10deg);
+    backdrop-filter: blur(8px);
+  }
+
+  .stat-label {
+    @apply text-xs uppercase tracking-widest;
+    color: hsl(var(--primary));
+    font-family: var(--font-display);
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold;
+    font-family: var(--font-display);
+    color: hsl(var(--foreground));
+  }
+
+  .health-bar {
+    @apply w-48 h-2 rounded-full overflow-hidden;
+    background: hsl(var(--muted));
+  }
+
+  .health-fill {
+    @apply h-full transition-all duration-200;
+    background: linear-gradient(90deg, hsl(var(--destructive)), hsl(var(--neon-orange)));
+    box-shadow: 0 0 10px hsl(var(--destructive));
+  }
+
+  .game-button {
+    @apply px-10 py-4 text-xl font-bold uppercase tracking-widest border-2 transition-all duration-300;
+    font-family: var(--font-display);
+    background: transparent;
+    color: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+  }
+
+  .game-button:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-neon);
+  }
+}
+
+@layer utilities {
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      filter: brightness(1);
+    }
+    50% {
+      opacity: 0.8;
+      filter: brightness(1.3);
+    }
+  }
+
+  .animate-scan-line {
+    animation: scan-line 3s linear infinite;
+  }
+
+  @keyframes scan-line {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100vh);
+    }
+  }
+}
